@@ -21,8 +21,8 @@ export default function About(){return <>
   <section className="about-quote"><Reveal><span>“</span><blockquote>Maybe the point isn’t to become someone else. Maybe it’s to come back to the parts of yourself you left behind.</blockquote><p>A THOUGHT I KEEP RETURNING TO</p></Reveal></section>
 
   <section className="values-section section-pad">
-    <div className="section-heading"><div><p className="eyebrow">A FEW THINGS I COME BACK TO</p><h2>Small things.<br/><em>Deep roots.</em></h2></div><p className="heading-note">Not rules. Just reminders I try to live by, especially when I forget.</p></div>
-    <PrinciplesList />
+    <Reveal><div className="section-heading"><div><p className="eyebrow">A FEW THINGS I COME BACK TO</p><h2>Small things.<br/><em>Deep roots.</em></h2></div><p className="heading-note">Not rules. Just reminders I try to live by, especially when I forget.</p></div></Reveal>
+    <Reveal><PrinciplesList /></Reveal>
   </section>
 
   <section className="about-end section-pad"><div className="about-end-image"></div><Reveal><p className="eyebrow">STILL BECOMING</p><h2>There’s no final<br/><em>version.</em></h2><p>And I think that’s a rather beautiful thing.</p><a href="mailto:hello@elliotwren.com" className="text-link">Say hello <ArrowUpRight size={16}/></a></Reveal></section>
