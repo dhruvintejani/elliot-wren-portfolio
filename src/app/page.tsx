@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { HeroSlider } from "@/components/hero-slider";
 
@@ -22,8 +22,8 @@ export default function Home() {
     <section className="intro section-pad" id="crossroads"><Reveal><p className="eyebrow">THE CROSSROADS · A PLACE TO BEGIN</p><h2>At some point,<br/>the old way<br/>stops <em>working.</em></h2></Reveal><Reveal delay={.12}><div className="intro-aside"><p>You can feel it. The quiet nudge that something needs to change. Maybe nothing is obviously wrong — but the life you’re living doesn’t quite feel like yours anymore. This is where the next chapter begins.</p><Link href="/about" className="text-link">A little about me <ArrowUpRight size={16}/></Link></div></Reveal></section>
     <section className="chapter-section section-pad">
       <div className="section-heading"><div><p className="eyebrow">FIVE CHAPTERS · ONE HUMAN JOURNEY</p><h2>Change is not<br/>a straight <em>line.</em></h2></div><p className="heading-note">A field guide for the in-between moments — when the old story has ended and the next one has yet to take shape.</p></div>
-      <div className="chapter-grid">{chapters.map((c,i)=><Reveal key={c.n} delay={i*.1}><Link href="/books" className="chapter-card"><div className="chapter-image" style={{backgroundImage:`url(${c.image})`}}><span className="chapter-number">{c.n}</span><span className="chapter-arrow"><ArrowUpRight/></span></div><div className="chapter-copy"><h3>{c.title}</h3><p>{c.text}</p></div></Link></Reveal>)}</div>
-      <div className="center-link"><Link href="/books" className="text-link">Explore the book <ArrowRight size={16}/></Link></div>
+      <div className="chapter-grid">{chapters.map((c,i)=><Reveal key={c.n} delay={i*.1}><Link href="/books" className="chapter-card"><div className="chapter-image"><span className="chapter-image-media" style={{backgroundImage:`url(${c.image})`}}/><span className="chapter-number">{c.n}</span><span className="chapter-arrow"><ArrowUpRight/></span></div><div className="chapter-copy"><h3>{c.title}</h3><p>{c.text}</p></div></Link></Reveal>)}</div>
+      <div className="center-link"><Link href="/books" className="text-link">Explore the book <ArrowUpRight size={16}/></Link></div>
     </section>
     <section className="quote-band"><div className="quote-mark">“</div><Reveal><blockquote>You don’t have to have the whole map. You just have to be willing to take the next honest step.</blockquote><p>ELLIOT WREN · NOTES FROM THE IN-BETWEEN</p></Reveal></section>
     <section className="portrait-section section-pad"><div className="portrait-image" role="img" aria-label="Portrait in a warm, quiet studio"></div><div className="portrait-copy"><Reveal><p className="eyebrow">THE PERSON BEHIND THE WORDS</p><h2>Hi, I’m<br/><em>Elliot.</em></h2><p>I’m a writer, speaker and curious observer of what makes a life feel like your own. My work lives at the intersection of personal change, honest conversation and the small brave acts that move us forward.</p><Link href="/about" className="text-link">Get to know me <ArrowUpRight size={16}/></Link></Reveal></div></section>
