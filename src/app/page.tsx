@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { Reveal } from "@/components/reveal";
+import { HeroSlider } from "@/components/hero-slider";
 
 const chapters = [
   { n:"01", title:"The Plateau", text:"The moment you realise the life you built no longer feels like the life you want.", image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=88", tone:"landscape" },
@@ -15,7 +16,7 @@ export default function Home() {
       <div className="hero-meta"><span>WRITER · SPEAKER · HUMAN BEING</span><span>BASED BETWEEN HERE & THERE</span></div>
       <div className="hero-title-wrap"><p className="eyebrow">For the moments when something has to change.</p><h1>Find your way<br/>back to <em>you.</em></h1></div>
       <div className="hero-bottom"><p>I’m Elliot Wren. I write, speak and work with people standing at the edge of change — helping them make space for a life that feels like their own.</p><a href="#crossroads" className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDown size={16}/></a></div>
-      <div className="hero-image" role="img" aria-label="Quiet mountain landscape at sunrise"><div className="image-caption"><span>THE SPACE BETWEEN</span><span>01 / 05</span></div></div>
+      <HeroSlider />
       <div className="hero-stamp"><span>LIVE</span><span>WITH</span><span>INTENTION</span><i>✳</i></div>
     </section>
     <section className="intro section-pad" id="crossroads"><Reveal><p className="eyebrow">THE CROSSROADS · A PLACE TO BEGIN</p><h2>At some point,<br/>the old way<br/>stops <em>working.</em></h2></Reveal><Reveal delay={.12}><div className="intro-aside"><p>You can feel it. The quiet nudge that something needs to change. Maybe nothing is obviously wrong — but the life you’re living doesn’t quite feel like yours anymore. This is where the next chapter begins.</p><Link href="/about" className="text-link">A little about me <ArrowUpRight size={16}/></Link></div></Reveal></section>
