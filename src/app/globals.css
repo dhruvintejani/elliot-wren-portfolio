@@ -100,3 +100,32 @@
 .work-final>div>svg{margin-bottom:25px;color:#b8aa89}
 .work-final h2{margin-top:25px}
 @media(max-width:650px){.work-page-hero .work-hero-bottom{display:block}.work-page-hero .scroll-cue{margin-top:25px}.work-intro-band{grid-template-columns:1fr;gap:35px}.work-intro-band h2{font-size:14vw}.offers-heading{display:block}.offers-heading>span{display:block;margin-top:15px}.offer-card-premium{grid-template-columns:32px 1fr;gap:13px;padding:36px 0}.offer-card-premium .offer-icon{margin-bottom:20px}.offer-card-premium .offer-main h2{font-size:34px}.offer-card-premium .offer-points{grid-column:2;padding-top:12px}.work-process{grid-template-columns:1fr;gap:40px}.work-process h2{font-size:15vw}.work-step h3{font-size:24px}}
+
+
+/* Final shell polish: stable header geometry and consistent directional motion */
+.site-header .wordmark{display:inline-flex;align-items:flex-start;min-width:64px}
+.site-header .wordmark-monogram,.footer-bottom .wordmark-monogram{font-family:var(--serif);font-size:30px;line-height:1;letter-spacing:-2.8px;font-weight:600}
+.site-header .wordmark-mark,.footer-bottom .wordmark-mark{font:9px var(--mono);letter-spacing:0;vertical-align:top;margin:0 0 0 4px}
+.header-cta{width:112px;min-width:112px;justify-content:space-between;gap:9px;white-space:nowrap;transition:color .3s,border-color .3s}
+.header-cta:hover{gap:9px}
+.desktop-nav a{position:relative;padding:9px 0}
+.desktop-nav a:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.desktop-nav a:hover:after,.desktop-nav a.active:after{transform:scaleX(1);transform-origin:left}
+.header-cta svg,.footer-bottom a svg{flex:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.header-cta:hover svg,.footer-bottom a:hover svg{transform:translate(2px,-2px) rotate(45deg)}
+.menu-toggle{width:42px;height:42px;border-radius:50%;cursor:pointer;transition:background .3s,transform .35s}
+.menu-toggle:hover{background:#e5e3d9;transform:rotate(8deg)}
+.mobile-menu>div{border-bottom:1px solid var(--line)}
+.mobile-menu>div>a{border:0}
+.footer-bottom>div a{display:inline-flex;align-items:center;gap:5px;transition:color .3s}
+.footer-bottom>div a:hover{color:var(--paper)}
+/* One consistent premium hover language for links, calls to action and image panels */
+.pill-link,.circle-link,.header-cta,.text-link,.note-card,.offer-card-premium{will-change:transform}
+.pill-link,.circle-link{transition:background .4s,color .4s,transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.pill-link:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(36,41,35,.12)}
+.circle-link:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(0,0,0,.12)}
+/* Background-image panels get a gentle zoom and softened focus without moving layout */
+.hero-image,.chapter-image,.portrait-image,.about-end-image,.page-hero-image{overflow:hidden;transition:filter .65s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.hero-image:hover,.chapter-card:hover .chapter-image,.portrait-image:hover,.about-end-image:hover,.page-hero-image:hover{filter:blur(1px) saturate(1.08);transform:scale(1.018)}
+@media(hover:none){.hero-image:hover,.chapter-card:hover .chapter-image,.portrait-image:hover,.about-end-image:hover,.page-hero-image:hover{filter:none;transform:none}}
+@media(max-width:650px){.site-header .wordmark-monogram,.footer-bottom .wordmark-monogram{font-size:28px}.menu-toggle{width:40px;height:40px}.footer-bottom>div a{font-size:10px}}
