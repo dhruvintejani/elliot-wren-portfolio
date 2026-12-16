@@ -47,7 +47,7 @@ export default function Books() {
       </Reveal>
     </section>
 
-    <section className="notes-section section-pad">
+    <section id="notebook" className="notes-section section-pad">
       <Reveal><div className="notes-heading">
         <div><p className="eyebrow">From the notebook</p><h2>Small thoughts.<br/><em>Long echoes.</em></h2></div>
         <p className="notes-intro">A few things worth carrying with you. Take what you need; leave the rest for another day.</p>
