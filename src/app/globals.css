@@ -383,3 +383,39 @@
 .site-header .header-cta:focus-visible svg{
   transform:rotate(45deg)!important;
 }
+
+
+/* Chapter image arrow: a refined lift, filled circle and directional glide on image hover */
+.chapter-grid .chapter-arrow{
+  display:grid;
+  place-items:center;
+  background:rgba(241,240,233,.94);
+  color:var(--ink);
+  border:1px solid rgba(241,240,233,.72);
+  box-shadow:0 3px 12px rgba(20,25,20,.08);
+  transform:translate3d(0,0,0) scale(1);
+  transition:background .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease,transform .55s cubic-bezier(.22,1,.36,1);
+}
+.chapter-grid .chapter-arrow svg{
+  transform:rotate(-45deg);
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+.chapter-grid .chapter-card:hover .chapter-arrow,
+.chapter-grid .chapter-card:focus-visible .chapter-arrow{
+  background:var(--ink);
+  color:var(--paper);
+  border-color:var(--ink);
+  box-shadow:0 8px 22px rgba(20,25,20,.2);
+  transform:translate3d(0,-3px,0) scale(1.08);
+}
+.chapter-grid .chapter-card:hover .chapter-arrow svg,
+.chapter-grid .chapter-card:focus-visible .chapter-arrow svg{
+  transform:rotate(0deg) translate3d(1px,-1px,0);
+}
+@media(hover:none){
+  .chapter-grid .chapter-card:hover .chapter-arrow{transform:none;box-shadow:0 3px 12px rgba(20,25,20,.08);background:rgba(241,240,233,.94);color:var(--ink);border-color:rgba(241,240,233,.72)}
+  .chapter-grid .chapter-card:hover .chapter-arrow svg{transform:rotate(-45deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .chapter-grid .chapter-arrow,.chapter-grid .chapter-arrow svg{transition:none}
+}
