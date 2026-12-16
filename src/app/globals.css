@@ -13,3 +13,17 @@
 @media(max-width:1100px){.chapter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.chapter-grid{grid-template-columns:1fr;gap:18px}.chapter-grid .chapter-image{height:110vw;max-height:480px}}
 .work-band-copy{max-width:340px;color:#6c7066;font-size:14px;line-height:1.8;margin:-12px 0 20px}
+
+/* About page: editorial layout and quiet typography */
+.about-page-hero .about-hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.about-page-hero .page-lede{margin:34px 0 0;max-width:390px}
+.about-page-hero .scroll-cue{display:flex;align-items:center;gap:12px;font:10px var(--mono);letter-spacing:.1em}
+.about-hero-image{position:relative}
+.about-quote{background:#29332d;color:var(--paper);padding:110px 20vw;text-align:center}
+.about-quote>div>span{font:90px var(--serif);line-height:.7;color:#b8aa89}
+.about-quote blockquote{font:clamp(32px,4.1vw,56px)/1.2 var(--serif);letter-spacing:-.035em;margin:22px auto 30px}
+.about-quote p{font:10px var(--mono);letter-spacing:.11em;color:#b6b8ae}
+.about-next{background:#e4e2d8}
+.about-next h2{font-size:clamp(55px,7.2vw,100px);line-height:.95;margin:24px 0 35px;letter-spacing:-.065em;font-weight:400}
+.about-next h2 em{font-family:var(--serif);font-weight:500}
+@media(max-width:650px){.about-page-hero .about-hero-bottom{display:block}.about-page-hero .scroll-cue{margin-top:24px}.about-quote{padding:85px 8vw}.about-quote blockquote{font-size:35px}.about-next h2{font-size:14vw}}
