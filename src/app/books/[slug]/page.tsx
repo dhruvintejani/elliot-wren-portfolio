@@ -56,12 +56,12 @@ export default async function ReflectionPage({ params }: { params: Promise<{ slu
   const reflection = reflections[slug as ReflectionSlug];
 
   if (!reflection) {
-    return <section className="reflection-page section-pad"><p className="eyebrow">THE READING ROOM</p><h1>This page is<br/><em>still unwritten.</em></h1><Link className="text-link" href="/books#notebook"><ArrowLeft size={16}/> Back to books</Link></section>;
+    return <section className="reflection-page section-pad"><p className="eyebrow">THE READING ROOM</p><h1>This page is<br/><em>still unwritten.</em></h1><Link className="text-link" href="/books"><ArrowLeft size={16}/> Back to books</Link></section>;
   }
 
   return (
     <article className="reflection-page section-pad">
-      <Link className="reflection-back" href="/books#notebook"><ArrowLeft size={15}/> BACK TO THE READING ROOM</Link>
+      <Link className="reflection-back" href="/books"><ArrowLeft size={15}/> BACK TO THE READING ROOM</Link>
       <Reveal><header className="reflection-header">
         <p className="eyebrow">{reflection.topic} · NOTES FROM THE NOTEBOOK</p>
         <h1>{reflection.title}</h1>
@@ -71,7 +71,7 @@ export default async function ReflectionPage({ params }: { params: Promise<{ slu
         {reflection.paragraphs.map((paragraph, index) => <Reveal key={paragraph} delay={index * 0.1}><p>{paragraph}</p></Reveal>)}
         <Reveal delay={0.15}><aside className="reflection-prompt"><span>A QUESTION TO CARRY</span><p>{reflection.prompt}</p></aside></Reveal>
       </div>
-      <Reveal><div className="reflection-footer"><span>ELLIOT WREN · THE SPACE BETWEEN</span><Link className="text-link" href="/books#notebook">More from the notebook <ArrowUpRight size={16}/></Link></div></Reveal>
+      <Reveal><div className="reflection-footer"><span>ELLIOT WREN · THE SPACE BETWEEN</span><Link className="text-link" href="/books">More from the notebook <ArrowUpRight size={16}/></Link></div></Reveal>
     </article>
   );
 }
