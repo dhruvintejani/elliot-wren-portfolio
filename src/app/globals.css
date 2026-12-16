@@ -586,3 +586,34 @@
 @media(prefers-reduced-motion:reduce){
   .chapter-card .chapter-image-media{transition:none}
 }
+
+
+/* Final override: chapter image and arrow interactions are image-only. */
+.chapter-grid .chapter-card:hover .chapter-arrow,
+.chapter-grid .chapter-card:focus-visible .chapter-arrow {
+  background: rgba(241,240,233,.94) !important;
+  color: var(--ink) !important;
+  border-color: rgba(241,240,233,.94) !important;
+  box-shadow: 0 3px 12px rgba(20,25,20,.08) !important;
+  transform: none !important;
+}
+.chapter-grid .chapter-card:hover .chapter-arrow svg,
+.chapter-grid .chapter-card:focus-visible .chapter-arrow svg {
+  transform: rotate(0deg) !important;
+}
+.chapter-grid .chapter-image:hover .chapter-arrow,
+.chapter-grid .chapter-image:focus-visible .chapter-arrow {
+  background: rgba(241,240,233,.98) !important;
+  color: var(--ink) !important;
+  border-color: rgba(241,240,233,.98) !important;
+  box-shadow: 0 7px 18px rgba(20,25,20,.14) !important;
+  transform: translate3d(0,-2px,0) scale(1.05) !important;
+}
+.chapter-grid .chapter-image:hover .chapter-arrow svg,
+.chapter-grid .chapter-image:focus-visible .chapter-arrow svg {
+  transform: rotate(45deg) !important;
+}
+@media (hover: none) {
+  .chapter-grid .chapter-card:hover .chapter-arrow { transform: none !important; }
+  .chapter-grid .chapter-card:hover .chapter-arrow svg { transform: rotate(0deg) !important; }
+}
