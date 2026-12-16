@@ -66,3 +66,37 @@
 .notes-signoff{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:58px;color:#777a70;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
 @media(max-width:650px){.books-page-hero .books-hero-bottom{display:block}.books-page-hero .scroll-cue{margin-top:25px}.book-art-caption,.book-art-index{left:15px;right:15px;font-size:7px}.notes-heading{display:block}.notes-intro{margin-top:28px}.note-card{min-height:280px;padding:20px}.notes-grid h3{font-size:27px}}
 @media(hover:none){.chapter-card:hover .chapter-image,.hero-image:hover,.portrait-image:hover,.about-end-image:hover,.page-hero-image:hover{background-size:cover;filter:none}}
+
+
+/* Work with me — considered editorial layout */
+.work-page-hero .work-hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.work-page-hero .page-lede{margin:38px 0 0;max-width:410px}
+.work-page-hero .scroll-cue{display:flex;gap:18px;color:#777a70}
+.work-intro-band{display:grid;grid-template-columns:1.1fr .9fr;gap:12vw;align-items:end;background:#e8e7de}
+.work-intro-band h2{font-size:clamp(55px,7vw,96px);line-height:.94;margin:24px 0 0}
+.work-intro-band h2 em,.work-process h2 em{font-family:var(--serif);font-weight:500}
+.work-intro-band>div:last-child{max-width:390px}
+.work-intro-band>div:last-child>p{font-size:14px;line-height:1.9;color:#6c7066}
+.offers-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+.offers-heading>span{font:9px var(--mono);letter-spacing:.1em;color:#777a70}
+.offer-card-premium{grid-template-columns:60px 1.1fr .9fr;gap:35px;padding:52px 0}
+.offer-card-premium .offer-icon{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;margin-bottom:26px;transition:background .4s,color .4s,transform .5s}
+.offer-card-premium:hover .offer-icon{background:var(--ink);color:var(--paper);transform:rotate(-8deg)}
+.offer-card-premium .offer-main h2{font-size:clamp(36px,4vw,52px);margin:15px 0 18px}
+.offer-card-premium .offer-main>p:last-of-type{max-width:440px}
+.offer-ideal{display:block;margin-top:22px;font:italic 14px var(--serif);color:#777a70}
+.offer-card-premium .offer-points{padding-top:54px}
+.offer-card-premium .offer-points>span{padding-bottom:13px;border-bottom:1px solid rgba(36,41,35,.1)}
+.offer-card-premium .offer-points>span svg{flex:none;color:#8d8061}
+.offer-card-premium .offer-points .text-link{margin-top:15px}
+.work-process{background:#e8e7de;display:grid;grid-template-columns:.8fr 1.2fr;gap:12vw}
+.work-process h2{font-size:clamp(56px,7vw,96px);line-height:.94;margin:25px 0}
+.work-process-heading>p:last-child{font-size:13px;color:#777a70;line-height:1.8;max-width:270px}
+.work-steps{border-top:1px solid var(--line)}
+.work-step{display:grid;grid-template-columns:48px 1fr;column-gap:18px;padding:27px 0;border-bottom:1px solid var(--line)}
+.work-step>span{font:10px var(--mono);color:#777a70;padding-top:5px}
+.work-step h3{font:27px var(--serif);margin:0}
+.work-step p{grid-column:2;font-size:13px;line-height:1.8;color:#777a70;max-width:330px;margin:10px 0 0}
+.work-final>div>svg{margin-bottom:25px;color:#b8aa89}
+.work-final h2{margin-top:25px}
+@media(max-width:650px){.work-page-hero .work-hero-bottom{display:block}.work-page-hero .scroll-cue{margin-top:25px}.work-intro-band{grid-template-columns:1fr;gap:35px}.work-intro-band h2{font-size:14vw}.offers-heading{display:block}.offers-heading>span{display:block;margin-top:15px}.offer-card-premium{grid-template-columns:32px 1fr;gap:13px;padding:36px 0}.offer-card-premium .offer-icon{margin-bottom:20px}.offer-card-premium .offer-main h2{font-size:34px}.offer-card-premium .offer-points{grid-column:2;padding-top:12px}.work-process{grid-template-columns:1fr;gap:40px}.work-process h2{font-size:15vw}.work-step h3{font-size:24px}}
