@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight, BookOpen, Bookmark, Sparkles } from "lucide-react";
+import { ArrowUpRight, BookOpen, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/reveal";
+import { NotebookCardLink } from "@/components/notebook-card-link";
 
 export const metadata: Metadata = { title: "Books & notes" };
 
 const notes = [
-  { number: "01", topic: "ON CHANGE", title: "Maybe you’re not lost. Maybe you’re between maps.", copy: "There is a difference between having no direction and being invited to find a new one.", note: "A different way to see the in-between." },
-  { number: "02", topic: "ON ATTENTION", title: "What you give your attention to becomes your life.", copy: "A small reminder to notice where your days are going — and whether that is where you want to go.", note: "A practice in noticing." },
-  { number: "03", topic: "ON BEGINNINGS", title: "You’re allowed to begin before you feel ready.", copy: "Readiness is sometimes what arrives after the first small step, not before it.", note: "Permission to take the first step." }
+  { number: "01", topic: "ON CHANGE", title: "Maybe you’re not lost. Maybe you’re between maps.", copy: "There is a difference between having no direction and being invited to find a new one.", note: "A different way to see the in-between.", slug: "between-maps" },
+  { number: "02", topic: "ON ATTENTION", title: "What you give your attention to becomes your life.", copy: "A small reminder to notice where your days are going — and whether that is where you want to go.", note: "A practice in noticing.", slug: "attention" },
+  { number: "03", topic: "ON BEGINNINGS", title: "You’re allowed to begin before you feel ready.", copy: "Readiness is sometimes what arrives after the first small step, not before it.", note: "Permission to take the first step.", slug: "begin-before-ready" }
 ];
 
 export default function Books() {
@@ -54,12 +54,7 @@ export default function Books() {
       </div></Reveal>
       <div className="notes-grid">
         {notes.map((note, index) => <Reveal key={note.number} delay={index * 0.12}>
-          <Link href={`/books/${note.number === "01" ? "between-maps" : note.number === "02" ? "attention" : "begin-before-ready"}`} className="note-card-link" aria-label={`Read: ${note.title}`}><article className="note-card">
-            <div className="note-card-top"><span>{note.number} / {note.topic}</span><Bookmark size={16}/></div>
-            <h3>{note.title}</h3>
-            <p>{note.copy}</p>
-            <div className="note-card-bottom"><span>{note.note}</span><span className="note-arrow"><ArrowUpRight size={17}/></span></div>
-          </article></Link>
+          <NotebookCardLink href={`/books/${note.slug}`} number={note.number} topic={note.topic} title={note.title} copy={note.copy} note={note.note}/>
         </Reveal>)}
       </div>
       <Reveal><div className="notes-signoff"><Sparkles size={16}/><span>More pages are being written.</span></div></Reveal>
