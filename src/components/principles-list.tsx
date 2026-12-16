@@ -1,0 +1,10 @@
+"use client";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+const principles = [
+ {n:"01",t:"Stay curious",d:"Keep asking better questions. Curiosity makes room for possibilities certainty can miss.",extra:"Curiosity keeps a life open. It invites us to listen longer, look closer and stay willing to be surprised by what we find."},
+ {n:"02",t:"Choose the honest thing",d:"The useful answer is not always the comfortable one. Start by telling yourself the truth.",extra:"Honesty is a quiet kind of courage. It gives us a clear place to begin, even when the next step is not yet obvious."},
+ {n:"03",t:"Make space",d:"A meaningful life needs room: for rest, for wonder, for people, and for the unexpected.",extra:"Space is not something to fill. It is where new ideas take shape, where we reconnect and where the unexpected can find us."}
+];
+export function PrinciplesList(){const [open,setOpen]=useState<string|null>(null);return <div className="values-list">{principles.map(v=>{const expanded=open===v.n;return <div className={`principle-item${expanded?" is-open":""}`} key={v.n}><button className="value-row" type="button" aria-expanded={expanded} onClick={()=>setOpen(expanded?null:v.n)}><span>{v.n}</span><h3>{v.t}</h3><p>{v.d}</p><ArrowUpRight className="principle-chevron"/></button><AnimatePresence initial={false}>{expanded&&<motion.div className="principle-extra" initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} transition={{duration:.48,ease:[.22,1,.36,1]}} style={{overflow:"hidden"}}><motion.p initial={{y:-8,opacity:0}} animate={{y:0,opacity:1}} exit={{y:-5,opacity:0}} transition={{duration:.32,delay:.06}}>{v.extra}</motion.p></motion.div>}</AnimatePresence></div>})}</div>}
