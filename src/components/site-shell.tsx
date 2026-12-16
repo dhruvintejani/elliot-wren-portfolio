@@ -10,7 +10,14 @@ const links = [{ href: "/", label: "Home" }, { href: "/about", label: "The story
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => { setMenuOpen(false); }, [pathname]);
+  useEffect(() => {
+    const updateScrollState = () => setScrolled(window.scrollY > 24);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
   useEffect(() => {
     let cancelled = false;
     let cleanup: (() => void) | undefined;
@@ -31,7 +38,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
   return <>
-    <header className="site-header">
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <Link href="/" className="wordmark" aria-label="Elliot Wren home"><span className="wordmark-monogram">EW</span><span className="wordmark-mark">®</span></Link>
       <nav className="desktop-nav" aria-label="Main navigation">{links.map(l => <Link key={l.href} href={l.href} className={pathname === l.href || (l.href !== "/" && pathname.startsWith(l.href + "/")) ? "active" : ""}>{l.label}</Link>)}</nav>
       <Link className="header-cta" href="/work-with-me">Let’s talk <ArrowUpRight size={14}/></Link>
