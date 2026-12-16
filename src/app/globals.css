@@ -308,3 +308,59 @@
 @media(prefers-reduced-motion:reduce){
   .header-cta svg,.pill-link svg,.circle-link svg,.mobile-menu a svg,.chapter-arrow svg,.note-arrow svg,.footer-bottom a svg{transition:none}
 }
+
+
+/* Five-chapter image hover: one image per card, with a restrained smooth zoom */
+.chapter-grid .chapter-image{
+  position:relative;
+  overflow:hidden;
+  background-image:none!important;
+  transform:none!important;
+  filter:none!important;
+}
+.chapter-grid .chapter-image-media{
+  position:absolute;
+  inset:0;
+  display:block;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  transform:scale(1);
+  transform-origin:center;
+  will-change:transform;
+  transition:transform 1s cubic-bezier(.22,1,.36,1);
+}
+.chapter-card:hover .chapter-image-media,
+.chapter-card:focus-visible .chapter-image-media{
+  transform:scale(1.045);
+}
+.chapter-card .chapter-image:after{
+  pointer-events:none;
+}
+.chapter-card:hover .chapter-image,
+.chapter-card:focus-visible .chapter-image{
+  filter:none!important;
+  transform:none!important;
+}
+.center-link .text-link:after{
+  background-color:var(--ink)!important;
+  opacity:1;
+}
+.center-link .text-link:hover:after{
+  background-color:var(--ink)!important;
+  opacity:1;
+}
+.center-link .text-link svg{
+  transform:rotate(0deg);
+  transition:transform .48s cubic-bezier(.2,.8,.2,1);
+}
+.center-link .text-link:hover svg{
+  transform:rotate(45deg);
+}
+@media(hover:none){
+  .chapter-card:hover .chapter-image-media,
+  .chapter-card:focus-visible .chapter-image-media{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .chapter-grid .chapter-image-media{transition:none}
+}
