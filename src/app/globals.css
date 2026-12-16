@@ -295,3 +295,16 @@
 @media(prefers-reduced-motion:reduce){
   .hero-slide{transform:none!important}
 }
+
+
+/* Directional CTA arrows: diagonal at rest, horizontal on hover */
+.header-cta svg,.pill-link svg,.circle-link svg,.mobile-menu a svg,.chapter-arrow svg,.note-arrow svg,.footer-bottom a svg{
+  transform:rotate(-45deg);
+  transition:transform .48s cubic-bezier(.2,.8,.2,1);
+}
+.header-cta:hover svg,.pill-link:hover svg,.circle-link:hover svg,.mobile-menu a:hover svg,.chapter-card:hover .chapter-arrow svg,.note-card:hover .note-arrow svg,.footer-bottom a:hover svg{
+  transform:rotate(0deg);
+}
+@media(prefers-reduced-motion:reduce){
+  .header-cta svg,.pill-link svg,.circle-link svg,.mobile-menu a svg,.chapter-arrow svg,.note-arrow svg,.footer-bottom a svg{transition:none}
+}
