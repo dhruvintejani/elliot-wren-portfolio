@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { Reveal } from "@/components/reveal";
 
 const reflections = {
   "between-maps": {
@@ -61,16 +62,16 @@ export default async function ReflectionPage({ params }: { params: Promise<{ slu
   return (
     <article className="reflection-page section-pad">
       <Link className="reflection-back" href="/books"><ArrowLeft size={15}/> BACK TO THE READING ROOM</Link>
-      <header className="reflection-header">
+      <Reveal><header className="reflection-header">
         <p className="eyebrow">{reflection.topic} · NOTES FROM THE NOTEBOOK</p>
         <h1>{reflection.title}</h1>
         <p className="reflection-intro">{reflection.intro}</p>
-      </header>
+      </header></Reveal>
       <div className="reflection-body">
-        {reflection.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        <aside className="reflection-prompt"><span>A QUESTION TO CARRY</span><p>{reflection.prompt}</p></aside>
+        {reflection.paragraphs.map((paragraph, index) => <Reveal key={paragraph} delay={index * 0.1}><p>{paragraph}</p></Reveal>)}
+        <Reveal delay={0.15}><aside className="reflection-prompt"><span>A QUESTION TO CARRY</span><p>{reflection.prompt}</p></aside></Reveal>
       </div>
-      <div className="reflection-footer"><span>ELLIOT WREN · THE SPACE BETWEEN</span><Link className="text-link" href="/books">More from the notebook <ArrowUpRight size={16}/></Link></div>
+      <Reveal><div className="reflection-footer"><span>ELLIOT WREN · THE SPACE BETWEEN</span><Link className="text-link" href="/books">More from the notebook <ArrowUpRight size={16}/></Link></div></Reveal>
     </article>
   );
 }
