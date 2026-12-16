@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowUpRight, BookOpen, Bookmark, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 
@@ -53,12 +54,12 @@ export default function Books() {
       </div>
       <div className="notes-grid">
         {notes.map((note) => <Reveal key={note.number}>
-          <article className="note-card">
+          <Link href={`/books/${note.number === "01" ? "between-maps" : note.number === "02" ? "attention" : "begin-before-ready"}`} className="note-card-link" aria-label={`Read: ${note.title}`}><article className="note-card">
             <div className="note-card-top"><span>{note.number} / {note.topic}</span><Bookmark size={16}/></div>
             <h3>{note.title}</h3>
             <p>{note.copy}</p>
             <div className="note-card-bottom"><span>{note.note}</span><span className="note-arrow"><ArrowUpRight size={17}/></span></div>
-          </article>
+          </article></Link>
         </Reveal>)}
       </div>
       <div className="notes-signoff"><Sparkles size={16}/><span>More pages are being written.</span></div>
