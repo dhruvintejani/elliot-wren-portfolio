@@ -30,7 +30,7 @@ export function HeroSlider() {
       <AnimatePresence mode="wait">
         <motion.div key={active} className="hero-slide" role="img" aria-label={slides[active].alt} style={{ backgroundImage: `linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.24)),url("${slides[active].image}")` }} initial={{ opacity: 0, scale: 1.035 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: .85, ease: [0.22, 1, 0.36, 1] }} />
       </AnimatePresence>
-      <div className="image-caption"><span>{slides[active].label}</span><span>{String(active + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span></div>
+      <div className="image-caption"><span>{slides[active].label}</span></div>
       <div className="hero-slider-controls">
         <div className="hero-slider-dots" role="group" aria-label="Choose slide">
           {slides.map((slide, index) => <button key={slide.label} className={index === active ? "active" : ""} aria-label={`Show slide ${index + 1}: ${slide.label}`} aria-pressed={index === active} onClick={() => setActive(index)}><span /></button>)}
