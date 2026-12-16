@@ -10,14 +10,13 @@ export default function Template({ children }: { children: React.ReactNode }) {
   return (
     <motion.div
       key={pathname}
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 22, filter: "blur(5px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={prefersReducedMotion ? false : { y: 12, scale: 0.997 }}
+      animate={{ y: 0, scale: 1 }}
       transition={{
-        opacity: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-        y: { duration: 0.72, ease: [0.22, 1, 0.36, 1] },
-        filter: { duration: 0.62, ease: [0.22, 1, 0.36, 1] },
+        y: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+        scale: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
       }}
-      style={{ minHeight: "1px", willChange: "opacity, transform, filter" }}
+      style={{ minHeight: "1px", transformOrigin: "top center" }}
     >
       {children}
     </motion.div>
