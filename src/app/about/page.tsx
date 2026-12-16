@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
 import { ArrowDown, ArrowUpRight, MoveUpRight } from "lucide-react";
 import { Reveal } from "@/components/reveal";
+import { PrinciplesList } from "@/components/principles-list";
 export const metadata: Metadata = { title: "The story" };
-
-const principles = [
-  { n:"01", t:"Stay curious", d:"Keep asking better questions. Curiosity makes room for possibilities certainty can miss." },
-  { n:"02", t:"Choose the honest thing", d:"The useful answer is not always the comfortable one. Start by telling yourself the truth." },
-  { n:"03", t:"Make space", d:"A meaningful life needs room: for rest, for wonder, for people, and for the unexpected." }
-];
 
 export default function About(){return <>
   <section className="page-hero section-pad about-page-hero">
@@ -26,7 +21,7 @@ export default function About(){return <>
 
   <section className="values-section section-pad">
     <div className="section-heading"><div><p className="eyebrow">A FEW THINGS I COME BACK TO</p><h2>Small things.<br/><em>Deep roots.</em></h2></div><p className="heading-note">Not rules. Just reminders I try to live by, especially when I forget.</p></div>
-    <div className="values-list">{principles.map(v=><Reveal key={v.n}><div className="value-row"><span>{v.n}</span><h3>{v.t}</h3><p>{v.d}</p><ArrowUpRight/></div></Reveal>)}</div>
+    <PrinciplesList />
   </section>
 
   <section className="about-end section-pad"><div className="about-end-image"></div><Reveal><p className="eyebrow">STILL BECOMING</p><h2>There’s no final<br/><em>version.</em></h2><p>And I think that’s a rather beautiful thing.</p><a href="mailto:hello@elliotwren.com" className="text-link">Say hello <ArrowUpRight size={16}/></a></Reveal></section>
