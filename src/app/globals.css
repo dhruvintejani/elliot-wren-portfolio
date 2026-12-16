@@ -364,3 +364,22 @@
 @media(prefers-reduced-motion:reduce){
   .chapter-grid .chapter-image-media{transition:none}
 }
+
+
+/* Header Let’s talk: ArrowUpRight rests diagonal at the far edge, then points straight right on hover */
+.site-header .header-cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:9px;
+}
+.site-header .header-cta svg{
+  flex:0 0 auto;
+  transform:rotate(0deg)!important;
+  transform-origin:center;
+  transition:transform .48s cubic-bezier(.22,1,.36,1)!important;
+}
+.site-header .header-cta:hover svg,
+.site-header .header-cta:focus-visible svg{
+  transform:rotate(45deg)!important;
+}
