@@ -48,12 +48,12 @@ export default function Books() {
     </section>
 
     <section className="notes-section section-pad">
-      <div className="notes-heading">
+      <Reveal><div className="notes-heading">
         <div><p className="eyebrow">From the notebook</p><h2>Small thoughts.<br/><em>Long echoes.</em></h2></div>
         <p className="notes-intro">A few things worth carrying with you. Take what you need; leave the rest for another day.</p>
-      </div>
+      </div></Reveal>
       <div className="notes-grid">
-        {notes.map((note) => <Reveal key={note.number}>
+        {notes.map((note, index) => <Reveal key={note.number} delay={index * 0.12}>
           <Link href={`/books/${note.number === "01" ? "between-maps" : note.number === "02" ? "attention" : "begin-before-ready"}`} className="note-card-link" aria-label={`Read: ${note.title}`}><article className="note-card">
             <div className="note-card-top"><span>{note.number} / {note.topic}</span><Bookmark size={16}/></div>
             <h3>{note.title}</h3>
@@ -62,7 +62,7 @@ export default function Books() {
           </article></Link>
         </Reveal>)}
       </div>
-      <div className="notes-signoff"><Sparkles size={16}/><span>More pages are being written.</span></div>
+      <Reveal><div className="notes-signoff"><Sparkles size={16}/><span>More pages are being written.</span></div></Reveal>
     </section>
   </>;
 }
