@@ -33,8 +33,8 @@ export default function Work() {
     </section>
 
     <section className="offer-list section-pad" id="ways-to-work">
-      <div className="offers-heading"><p className="eyebrow">Ways we can work together</p><span>THOUGHTFUL SUPPORT, AT YOUR PACE</span></div>
-      {offers.map((o) => { const Icon = o.icon; return <Reveal key={o.n}><article className="offer-card offer-card-premium">
+      <Reveal><div className="offers-heading"><p className="eyebrow">Ways we can work together</p><span>THOUGHTFUL SUPPORT, AT YOUR PACE</span></div></Reveal>
+      {offers.map((o, index) => { const Icon = o.icon; return <Reveal key={o.n} delay={index * 0.12}><article className="offer-card offer-card-premium">
         <div className="offer-number">{o.n}</div>
         <div className="offer-main"><div className="offer-icon"><Icon size={19}/></div><p className="eyebrow">{o.time}</p><h2>{o.name}</h2><p>{o.desc}</p><span className="offer-ideal">{o.ideal}</span></div>
         <div className="offer-points">{o.items.map(item => <span key={item}><Check size={15}/>{item}</span>)}<a href={`mailto:hello@elliotwren.com?subject=${encodeURIComponent("Let's talk — " + o.name)}`} className="text-link">Enquire about this <ArrowUpRight size={16}/></a></div>
@@ -42,8 +42,8 @@ export default function Work() {
     </section>
 
     <section className="work-process section-pad">
-      <div className="work-process-heading"><p className="eyebrow">A simple way to begin</p><h2>One step.<br/><em>Then the next.</em></h2><p>There’s no need to have all the answers before we talk.</p></div>
-      <div className="work-steps">{steps.map((step) => <Reveal key={step.n}><article className="work-step"><span>{step.n}</span><h3>{step.title}</h3><p>{step.copy}</p></article></Reveal>)}</div>
+      <Reveal><div className="work-process-heading"><p className="eyebrow">A simple way to begin</p><h2>One step.<br/><em>Then the next.</em></h2><p>There’s no need to have all the answers before we talk.</p></div></Reveal>
+      <div className="work-steps">{steps.map((step, index) => <Reveal key={step.n} delay={index * 0.14}><article className="work-step"><span>{step.n}</span><h3>{step.title}</h3><p>{step.copy}</p></article></Reveal>)}</div>
     </section>
 
     <section className="process-section work-final section-pad">
