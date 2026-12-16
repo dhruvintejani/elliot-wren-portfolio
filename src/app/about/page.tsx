@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowDown, ArrowUpRight, MoveUpRight } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { PrinciplesList } from "@/components/principles-list";
@@ -25,5 +26,5 @@ export default function About(){return <>
   </section>
 
   <section className="about-end section-pad"><div className="about-end-image"></div><Reveal><p className="eyebrow">STILL BECOMING</p><h2>There’s no final<br/><em>version.</em></h2><p>And I think that’s a rather beautiful thing.</p><a href="mailto:hello@elliotwren.com" className="text-link">Say hello <ArrowUpRight size={16}/></a></Reveal></section>
-  <section className="about-next section-pad"><Reveal><p className="eyebrow">IF SOMETHING HERE RESONATES</p><h2>Let’s start with<br/><em>a conversation.</em></h2><a href="/work-with-me" className="pill-link">Ways to work together <MoveUpRight size={17}/></a></Reveal></section>
+  <section className="about-next section-pad"><Reveal><p className="eyebrow">IF SOMETHING HERE RESONATES</p><h2>Let’s start with<br/><em>a conversation.</em></h2><Link href="/work-with-me" className="pill-link">Ways to work together <MoveUpRight size={17}/></Link></Reveal></section>
 </>}
