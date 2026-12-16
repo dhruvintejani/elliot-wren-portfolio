@@ -16,8 +16,19 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     setMenuOpen(false);
     requestAnimationFrame(() => {
-      if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true, force: true });
-      window.scrollTo(0, 0);
+      requestAnimationFrame(() => {
+        const hash = window.location.hash;
+        if (hash) {
+          const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+          if (target) {
+            if (lenisRef.current) lenisRef.current.scrollTo(target as unknown as number, { immediate: true, force: true });
+            else target.scrollIntoView();
+            return;
+          }
+        }
+        if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true, force: true });
+        window.scrollTo(0, 0);
+      });
     });
   }, [pathname]);
   useEffect(() => {
