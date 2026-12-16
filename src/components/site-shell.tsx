@@ -11,7 +11,15 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [siteLoading, setSiteLoading] = useState(true);
   useEffect(() => { setMenuOpen(false); }, [pathname]);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const finish = () => { timer = setTimeout(() => setSiteLoading(false), 720); };
+    if (document.readyState === "complete") finish();
+    else { window.addEventListener("load", finish, { once: true }); timer = setTimeout(() => setSiteLoading(false), 4200); }
+    return () => { window.removeEventListener("load", finish); clearTimeout(timer); };
+  }, []);
   useEffect(() => {
     const updateScrollState = () => setScrolled(window.scrollY > 24);
     updateScrollState();
@@ -38,6 +46,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
   return <>
+    <AnimatePresence>{siteLoading && <motion.div className="site-loader" initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: .75, ease: [.76, 0, .24, 1] } }}><motion.div className="site-loader-mark" initial={{ y: 18, opacity: 0, scale: .92 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ duration: .8, ease: [.22, 1, .36, 1] }}><span>EW</span><i>®</i></motion.div><div className="site-loader-rule"><motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.25, ease: [.76, 0, .24, 1] }}/></div><p>MAKING SPACE FOR WHAT’S NEXT</p></motion.div>}</AnimatePresence>
+    <motion.div key={pathname} className="route-loading-line" initial={{ scaleX: 0, opacity: 1 }} animate={{ scaleX: 1, opacity: 0 }} transition={{ scaleX: { duration: .62, ease: [.22, 1, .36, 1] }, opacity: { delay: .62, duration: .25 } }} />
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <Link href="/" className="wordmark" aria-label="Elliot Wren home"><span className="wordmark-monogram">EW</span><span className="wordmark-mark">®</span></Link>
       <nav className="desktop-nav" aria-label="Main navigation">{links.map(l => <Link key={l.href} href={l.href} className={pathname === l.href || (l.href !== "/" && pathname.startsWith(l.href + "/")) ? "active" : ""}>{l.label}</Link>)}</nav>
