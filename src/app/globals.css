@@ -129,3 +129,14 @@
 .hero-image:hover,.chapter-card:hover .chapter-image,.portrait-image:hover,.about-end-image:hover,.page-hero-image:hover{filter:blur(1px) saturate(1.08);transform:scale(1.018)}
 @media(hover:none){.hero-image:hover,.chapter-card:hover .chapter-image,.portrait-image:hover,.about-end-image:hover,.page-hero-image:hover{filter:none;transform:none}}
 @media(max-width:650px){.site-header .wordmark-monogram,.footer-bottom .wordmark-monogram{font-size:28px}.menu-toggle{width:40px;height:40px}.footer-bottom>div a{font-size:10px}}
+
+
+/* Keep the navigation anchored at the top while the page scrolls */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(241,240,233,.94);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+}
