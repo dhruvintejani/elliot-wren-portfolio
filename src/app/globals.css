@@ -546,3 +546,43 @@
 .reflection-footer .text-link{margin:0}
 @media(max-width:650px){.reflection-page{padding-top:50px;padding-bottom:75px}.reflection-header{margin:75px auto 50px}.reflection-header h1{font-size:14vw}.reflection-intro{font-size:18px}.reflection-body>p{font-size:14px}.reflection-prompt{margin:45px 0;padding:25px}.reflection-footer{align-items:flex-start;flex-direction:column;margin-top:55px}}
 @media(prefers-reduced-motion:reduce){.note-card-link:hover .note-card{transform:none}}
+
+
+/* Chapter cards: keep the existing image motion confined to the image itself.
+   Hovering the title or description no longer triggers the image or arrow effects. */
+.chapter-card:hover .chapter-image-media{
+  transform:scale(1);
+}
+.chapter-card .chapter-image:hover .chapter-image-media,
+.chapter-card .chapter-image:focus-visible .chapter-image-media{
+  transform:scale(1.045);
+}
+.chapter-grid .chapter-card:hover .chapter-arrow{
+  background:rgba(241,240,233,.94);
+  color:var(--ink);
+  border-color:rgba(241,240,233,.94);
+  box-shadow:0 3px 12px rgba(20,25,20,.08);
+  transform:translate3d(0,0,0) scale(1);
+}
+.chapter-grid .chapter-card:hover .chapter-arrow svg{
+  transform:rotate(0deg);
+}
+.chapter-grid .chapter-image:hover .chapter-arrow,
+.chapter-grid .chapter-image:focus-visible .chapter-arrow{
+  background:rgba(241,240,233,.98);
+  color:var(--ink);
+  border-color:rgba(241,240,233,.98);
+  box-shadow:0 7px 18px rgba(20,25,20,.14);
+  transform:translate3d(0,-2px,0) scale(1.05);
+}
+.chapter-grid .chapter-image:hover .chapter-arrow svg,
+.chapter-grid .chapter-image:focus-visible .chapter-arrow svg{
+  transform:rotate(45deg);
+}
+@media(hover:none){
+  .chapter-card:hover .chapter-image-media{transform:none}
+  .chapter-grid .chapter-card:hover .chapter-arrow{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .chapter-card .chapter-image-media{transition:none}
+}
