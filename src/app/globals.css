@@ -419,3 +419,49 @@
 @media(prefers-reduced-motion:reduce){
   .chapter-grid .chapter-arrow,.chapter-grid .chapter-arrow svg{transition:none}
 }
+
+
+/* Final arrow direction and restrained image-arrow treatment */
+.chapter-grid .chapter-arrow{
+  right:16px;
+  bottom:16px;
+  background:rgba(241,240,233,.94);
+  color:var(--ink);
+  border-color:rgba(241,240,233,.94);
+  box-shadow:0 3px 12px rgba(20,25,20,.08);
+}
+.chapter-grid .chapter-card:hover .chapter-arrow,
+.chapter-grid .chapter-card:focus-visible .chapter-arrow{
+  background:rgba(241,240,233,.98);
+  color:var(--ink);
+  border-color:rgba(241,240,233,.98);
+  box-shadow:0 7px 18px rgba(20,25,20,.14);
+  transform:translate3d(0,-2px,0) scale(1.05);
+}
+.chapter-grid .chapter-arrow svg,
+.pill-link svg,
+.circle-link svg{
+  transform:rotate(0deg)!important;
+  transition:transform .5s cubic-bezier(.22,1,.36,1)!important;
+}
+.chapter-grid .chapter-card:hover .chapter-arrow svg,
+.chapter-grid .chapter-card:focus-visible .chapter-arrow svg,
+.pill-link:hover svg,
+.pill-link:focus-visible svg,
+.circle-link:hover svg,
+.circle-link:focus-visible svg{
+  transform:rotate(45deg)!important;
+}
+@media(hover:none){
+  .chapter-grid .chapter-card:hover .chapter-arrow{
+    background:rgba(241,240,233,.94);
+    color:var(--ink);
+    border-color:rgba(241,240,233,.94);
+    box-shadow:0 3px 12px rgba(20,25,20,.08);
+    transform:none;
+  }
+  .chapter-grid .chapter-card:hover .chapter-arrow svg{transform:rotate(0deg)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .chapter-grid .chapter-arrow svg,.pill-link svg,.circle-link svg{transition:none!important}
+}
